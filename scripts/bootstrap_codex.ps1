@@ -1,7 +1,7 @@
 param(
   [Parameter(Mandatory = $true)]
   [string]$RepoUrl,
-  [string]$RepoDir = (Join-Path (Get-Location) "translink-ai-translator")
+  [string]$RepoDir = (Join-Path ([Environment]::GetFolderPath("Desktop")) "translink-ai-translator")
 )
 
 Set-StrictMode -Version Latest
