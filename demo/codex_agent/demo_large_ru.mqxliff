@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:mq="MQXliff">
+  <file source-language="ru" target-language="en" datatype="x-memoq">
+    <body>
+      <trans-unit id="u1" mq:segmentguid="g1">
+        <source>Отчёт подготовлен по состоянию на 31 декабря 2025 года.</source>
+        <target></target>
+      </trans-unit>
+      <trans-unit id="u2" mq:segmentguid="g2">
+        <source>ОКУ рассчитывается по сценарию базового прогноза.</source>
+        <target></target>
+      </trans-unit>
+      <trans-unit id="u3" mq:segmentguid="g3">
+        <source>Кредитный риск оценивается по каждому портфелю отдельно.</source>
+        <target></target>
+      </trans-unit>
+      <trans-unit id="u4" mq:segmentguid="g4">
+        <source>Сумма резерва составила 15 709 тыс. рублей.</source>
+        <target></target>
+      </trans-unit>
+      <trans-unit id="u5" mq:segmentguid="g5">
+        <source>Основные допущения раскрыты в Примечании 7.</source>
+        <target></target>
+      </trans-unit>
+      <trans-unit id="u6" mq:segmentguid="g6">
+        <source>Внутренний идентификатор расчёта: RSK-2025-0048.</source>
+        <target></target>
+      </trans-unit>
+      <trans-unit id="u7" mq:segmentguid="g7">
+        <source>Доля Stage 3 увеличилась на 1,8 процентного пункта.</source>
+        <target></target>
+      </trans-unit>
+      <trans-unit id="u8" mq:segmentguid="g8">
+        <source>Данные по обеспечению сверены с отчётом департамента рисков.</source>
+        <target></target>
+      </trans-unit>
+      <trans-unit id="u9" mq:segmentguid="g9">
+        <source>Подробная структура портфеля приведена в приложении.</source>
+        <target></target>
+      </trans-unit>
+      <trans-unit id="u10" mq:segmentguid="g10">
+        <source>Методика соответствует утверждённой кредитной политике банка.</source>
+        <target></target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

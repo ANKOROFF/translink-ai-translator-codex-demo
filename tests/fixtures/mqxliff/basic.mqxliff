@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:mq="MQXliff">
+  <file original="fixture" source-language="ru" target-language="en" datatype="x-memoq">
+    <body>
+      <trans-unit id="u1" mq:segmentguid="guid-1" mq:status="PartiallyEdited">
+        <source>Open <bpt id="1" rid="format">&lt;b&gt;</bpt>valve<ept id="2" rid="format">&lt;/b&gt;</ept><ph id="3">&lt;br/&gt;</ph>.</source>
+        <target>Open <bpt id="1" rid="format">&lt;b&gt;</bpt>valve<ept id="2" rid="format">&lt;/b&gt;</ept><ph id="3">&lt;br/&gt;</ph>.</target>
+        <context-group><context context-type="x-mmq-structural-context">fixture</context></context-group>
+      </trans-unit>
+      <trans-unit id="u2" mq:segmentguid="guid-2">
+        <source>Plain source.</source>
+        <target>Plain target.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:mq="MQXliff">
+  <file original="fixture" source-language="ru" target-language="en" datatype="x-memoq">
+    <body>
+      <trans-unit id="u1" mq:segmentguid="guid-1">
+        <source><bpt id="1" rid="one">&lt;b&gt;</bpt>Source<ept id="2" rid="one">&lt;/b&gt;</ept></source>
+        <target><bpt id="1" rid="one">&lt;b&gt;</bpt>Target<ept id="2" rid="two">&lt;/b&gt;</ept></target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

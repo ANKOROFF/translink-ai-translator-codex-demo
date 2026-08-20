@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:mq="MQXliff">
+  <file original="fixture" source-language="ru" target-language="en" datatype="x-memoq">
+    <body><trans-unit id="u1" mq:segmentguid="guid-empty"><source>Empty source.</source><target mq:status="Draft"></target><context-group><context>keep</context></context-group></trans-unit></body>
+  </file>
+</xliff>
