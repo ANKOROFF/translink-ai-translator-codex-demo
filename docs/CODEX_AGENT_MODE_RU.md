@@ -21,6 +21,8 @@ Codex должен:
 - использовать существующий engine репозитория, batching, glossary, QA,
   persistence и resume;
 - искать недостающую терминологию только в официальных первичных источниках;
+- формировать rich `job_glossary.xlsx` с отдельным abbreviation lane,
+  audit trail и review queue;
 - не заменять работающие переводные ядра без конкретной причины;
 - положить финальные результаты в `output/<job_id>/`.
 

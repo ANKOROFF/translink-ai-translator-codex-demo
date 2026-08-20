@@ -79,9 +79,27 @@
 
 По умолчанию:
 
-- есть общий лист со всеми терминами;
-- есть отдельный лист на каждый целевой язык;
-- есть лист с review/findings.
+- это rich glossary pack, а не минимальный список;
+- есть core sheets:
+  - `Glossary`
+  - `Occurrences`
+  - `Abbreviations`
+  - `File_Manifest`
+  - `Coverage`
+  - `Candidate_Audit`
+  - `Validation_Sources`
+  - `Needs_Review`
+  - `QA_Report`
+- при multi-language задаче итоговые документы делаются отдельно по языкам;
+- при multi-language задаче можно дополнительно делать отдельные glossary-листы по языкам, но shared audit sheets остаются общими.
+
+Правила отбора:
+
+- abbreviations идут отдельным контуром и попадают уже с одного надёжного вхождения;
+- defined terms и title/header/table-label terms тоже могут попадать уже с одного надёжного вхождения;
+- general multi-word terms обычно попадают с двух надёжных вхождений;
+- спорные или неподтверждённые термины не скрываются, а идут в `Needs_Review`;
+- official-source validation используется только после local evidence pass и только по официальным первичным источникам.
 
 ## Какой результат считается правильным
 

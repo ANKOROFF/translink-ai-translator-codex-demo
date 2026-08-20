@@ -10,6 +10,9 @@
 - какой функционал уже доступен в текущем репозитории;
 - как провести демо без лишней технической нагрузки на оператора.
 
+Для переводчиков и PM рядом лежит отдельный
+[TRANSLATOR_PLAYBOOK_RU.md](./TRANSLATOR_PLAYBOOK_RU.md).
+
 ## 1. Какую модель выбрать
 
 Рекомендация по умолчанию для этого репозитория:
@@ -105,7 +108,17 @@
 - persistence и resume через `work/<job_id>/`;
 - финальная выдача результата в `output/<job_id>/`;
 - обязательная генерация `job_glossary.xlsx` после каждого перевода;
-- отдельные листы glossary по языкам и лист review/findings;
+- rich glossary pack по умолчанию:
+  - `Glossary`
+  - `Occurrences`
+  - `Abbreviations`
+  - `File_Manifest`
+  - `Coverage`
+  - `Candidate_Audit`
+  - `Validation_Sources`
+  - `Needs_Review`
+  - `QA_Report`
+- при multi-language задаче при необходимости добавляются отдельные glossary-листы по языкам;
 - поддержка упрощённого клиентского входного glossary template;
 - правило `template as formatting master`, если шаблон приложен;
 - правило `source as formatting master`, если шаблона нет;
@@ -160,7 +173,7 @@
 3. Приложите маленький исходный документ.
 4. При необходимости приложите шаблон и glossary.
 5. Напишите запрос на перевод.
-6. Проверьте, что на выходе есть перевод и `job_glossary.xlsx`.
+6. Проверьте, что на выходе есть перевод и `job_glossary.xlsx` с нормальным набором терминов, аббревиатур и review-sheet.
 
 ### Вариант B. Показ Codex Agent
 
