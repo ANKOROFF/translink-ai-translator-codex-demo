@@ -86,6 +86,7 @@ class MvpJobService:
         *,
         glossary: Path | None = None,
         template: Path | None = None,
+        export_job_glossary: bool = True,
         project_id: str | None = None,
         client_id: str | None = None,
         domain: str | None = None,
@@ -153,8 +154,9 @@ class MvpJobService:
         )
         glossary_service = JobGlossaryService(self.store, self.artifacts)
         glossary_service.prepare(job.job_id, (source_glossary,), glossary)
-        glossary_path = self.workspace.output / f"{source.stem}_job_glossary.xlsx"
-        glossary_service.export_xlsx(job.job_id, glossary_path)
+        if export_job_glossary:
+            glossary_path = self.workspace.output / f"{source.stem}_job_glossary.xlsx"
+            glossary_service.export_xlsx(job.job_id, glossary_path)
         if template is not None:
             template_stored = self.artifacts.import_file(template)
             template_artifact = self.store.register_artifact(

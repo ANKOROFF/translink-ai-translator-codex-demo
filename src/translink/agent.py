@@ -137,7 +137,28 @@ def estimate_tokens(text: str) -> int:
 
 def _role(path: Path) -> tuple[str, str]:
     name = path.name.casefold()
+    parts = tuple(part.casefold() for part in path.parts[:-1])
     suffix = path.suffix.casefold().lstrip(".") or "unknown"
+    if any(word in part for part in parts for word in ("переписк", "correspond", "email", "mail")):
+        return "SUPPORTING_REFERENCE", "high"
+    if any(word in part for part in parts for word in ("заявк", "request", "brief")):
+        return "SUPPORTING_REFERENCE", "high"
+    if any(word in part for part in parts for word in ("верстк", "layout", "dtp")):
+        return "TEMPLATE", "high"
+    if suffix == "mqxliff" and any(
+        word in part for part in parts for word in ("memoq", "trados", "smartcat", "окк")
+    ):
+        return "SOURCE", "high"
+    if any(word in part for part in parts for word in ("memoq", "trados", "smartcat", "окк")):
+        return "SUPPORTING_REFERENCE", "medium"
+    if any(word in part for part in parts for word in ("перевод", "reference", "references", "ref")):
+        return "REFERENCE_TRANSLATION", "high"
+    if any(word in part for part in parts for word in ("исходник", "source")):
+        return "SOURCE", "high"
+    if any(word in part for part in parts for word in ("шаблон", "template")):
+        return "TEMPLATE", "high"
+    if any(word in part for part in parts for word in ("глосс", "gloss", "termbase", "термин")):
+        return "GLOSSARY", "high"
     if "gloss" in name or "термин" in name or "глосс" in name:
         return "GLOSSARY", "high"
     if any(word in name for word in ("reference", "previous", "old", "перевод", "референс")):
@@ -153,8 +174,9 @@ def _role(path: Path) -> tuple[str, str]:
 
 def inspect_files(input_dir: Path) -> tuple[FileRecord, ...]:
     records: list[FileRecord] = []
-    paths = [p for p in input_dir.iterdir() if p.is_file()]
-    for path in sorted(paths, key=lambda p: p.name.casefold()):
+    paths = [p for p in input_dir.rglob("*") if p.is_file()]
+    for path in sorted(paths, key=lambda p: str(p.relative_to(input_dir)).casefold()):
+        relative_path = path.relative_to(input_dir)
         digest = sha256(path.read_bytes()).hexdigest()
         role, confidence = _role(path)
         tokens = 0
@@ -186,7 +208,7 @@ def inspect_files(input_dir: Path) -> tuple[FileRecord, ...]:
                 tokens = estimate_tokens(path.read_bytes().decode("utf-8", errors="ignore"))
         records.append(
             FileRecord(
-                path.name,
+                relative_path.as_posix(),
                 role,
                 suffix_or_unknown(path),
                 path.stat().st_size,
@@ -433,6 +455,7 @@ def _run_existing_engine(job: Path) -> int:
     if not source_records:
         print("Не найден SOURCE-файл в input/.", file=sys.stderr)
         return 2
+    multi_source = len(source_records) > 1
     glossary_record = next(
         (item for item in manifest["files"] if item["role"] == "GLOSSARY"), None
     )
@@ -484,6 +507,7 @@ def _run_existing_engine(job: Path) -> int:
                     source_path,
                     glossary=glossary_path,
                     template=template_path,
+                    export_job_glossary=not multi_source,
                 )
                 status = service.run(job_id)
                 runs.append(
@@ -515,6 +539,8 @@ def _run_existing_engine(job: Path) -> int:
                 workspace.output / "job_glossary.xlsx",
                 JOB_GLOSSARY_COLUMNS,
             )
+            if multi_source:
+                _remove_intermediate_glossaries(workspace.output, source_records)
         if review_notes:
             (workspace.output / "review_notes.md").write_text(
                 "# Review Notes\n\n" + "\n".join(review_notes) + "\n",
@@ -558,6 +584,14 @@ def _target_languages(task_data: dict[str, object]) -> list[str]:
             return values
     fallback = str(task_data.get("target_language", "en")).strip()
     return [fallback or "en"]
+
+
+def _remove_intermediate_glossaries(output_dir: Path, source_records: list[dict[str, object]]) -> None:
+    stems = {Path(str(record["filename"])).stem for record in source_records}
+    for stem in stems:
+        candidate = output_dir / f"{stem}_job_glossary.xlsx"
+        if candidate.exists():
+            candidate.unlink()
 
 
 def _merge_glossary_exports(
